@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Luxury - Bespoke Royal Blue & Gold Catalog</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1c2541',
+                            900: '#0b132b',
+                            950: '#070a14',
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for multiline truncation */
+        .line-clamp-1 {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Gold Gradient Text & Backgrounds */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fff3a1 0%, #d4af37 50%, #aa7c11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #f59e0b 0%, #d4af37 50%, #b45309 100%);
+        }
+        .gold-gradient-bg-hover:hover {
+            background: linear-gradient(135deg, #fbbf24 0%, #eab308 50%, #d97706 100%);
+        }
+
+        /* Hover elevation glow */
+        .gold-border-glow {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gold-border-glow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -5px rgba(212, 175, 55, 0.25), 0 4px 12px -2px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Hide scrollbars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b132b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-slate-100 bg-navy-950 flex flex-col min-h-screen antialiased">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-30 bg-navy-900/90 backdrop-blur-md border-b border-amber-500/20 shadow-xl shadow-black/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                    <div class="w-11 h-11 rounded-xl gold-gradient-bg flex items-center justify-center text-navy-950 shadow-lg shadow-amber-500/20 ring-2 ring-amber-300/30">
+                        <i class="fa-solid font-bold text-xl fa-crown"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold font-serif tracking-wider gold-gradient-text">APEX</span>
+                        <span class="hidden sm:inline-block text-xs uppercase tracking-widest text-amber-400 font-semibold ml-1.5 border-l border-amber-500/30 pl-2">Bespoke Collection</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Search -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-amber-400/70"></i>
+                    <input 
+                        type="text" 
+                        id="search-input"
+                        placeholder="Search products, jewelry, electronics..." 
+                        class="w-full pl-11 pr-10 py-2.5 text-sm bg-navy-800/80 hover:bg-navy-800 focus:bg-navy-800 border border-amber-500/30 focus:border-amber-400 text-slate-100 placeholder-slate-400 rounded-full transition-all outline-none shadow-inner"
+                    >
+                    <button id="clear-search-btn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-amber-400/60 hover:text-amber-400">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Shopping Cart Icon -->
+                <div class="flex items-center gap-3">
+                    <button id="open-cart-btn" class="relative p-3 text-amber-300 hover:text-white bg-navy-800/80 hover:bg-navy-800 border border-amber-500/30 rounded-full transition-all shadow-md group" aria-label="View Shopping Cart">
+                        <i class="fa-solid fa-bag-shopping text-xl transition-transform group-hover:scale-110"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 gold-gradient-bg text-navy-950 font-black text-[11px] w-5.5 h-5.5 rounded-full flex items-center justify-center ring-2 ring-navy-950 transform scale-0 transition-transform duration-200">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden px-4 pb-4 pt-1 border-t border-amber-500/10">
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400/70"></i>
+                <input 
+                    type="text" 
+                    id="search-input-mobile"
+                    placeholder="Search luxury products..." 
+                    class="w-full pl-10 pr-4 py-2 text-sm bg-navy-800 border border-amber-500/30 text-white placeholder-slate-400 focus:border-amber-400 rounded-full outline-none"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Filter Controls Toolbar -->
+        <div class="bg-navy-900/80 backdrop-blur-md rounded-2xl p-4 sm:p-6 shadow-xl border border-amber-500/20 mb-8 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-amber-500/10">
+                <!-- Categories Pills -->
+                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
+                    <button data-category="all" class="category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap gold-gradient-bg text-navy-950 shadow-md shadow-amber-500/20">
+                        All Collections
+                    </button>
+                    <button data-category="men's clothing" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-navy-800 transition-all whitespace-nowrap">
+                        Men's Wear
+                    </button>
+                    <button data-category="women's clothing" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-navy-800 transition-all whitespace-nowrap">
+                        Women's Wear
+                    </button>
+                    <button data-category="jewelery" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-navy-800 transition-all whitespace-nowrap">
+                        Fine Jewelry
+                    </button>
+                    <button data-category="electronics" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-navy-800 transition-all whitespace-nowrap">
+                        Electronics
+                    </button>
+                </div>
+
+                <!-- Sort & Display Controls -->
+                <div class="flex items-center justify-between sm:justify-end gap-3 min-w-max">
+                    <label for="sort-select" class="text-xs font-bold text-amber-400 uppercase tracking-widest hidden sm:inline">Sort By:</label>
+                    <div class="relative w-full sm:w-auto">
+                        <select id="sort-select" class="w-full sm:w-52 appearance-none bg-navy-800 border border-amber-500/30 text-slate-200 text-xs sm:text-sm rounded-xl px-4 py-2.5 pr-8 focus:outline-none focus:border-amber-400 font-medium cursor-pointer">
+                            <option value="featured">Featured Collection</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating-high">Highest Rated</option>
+                            <option value="reviews-high">Most Popular</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-amber-400 text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+                <div>
+                    Showing <span id="visible-count-text" class="font-bold text-amber-400">20</span> of <span class="font-bold text-slate-200">20</span> Products
+                </div>
+                <button id="reset-filters-btn" class="hidden text-amber-400 hover:text-amber-300 font-medium items-center gap-1 transition-colors">
+                    <i class="fa-solid fa-rotate-left"></i> Clear Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid with Equal Card Heights -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
+            <!-- Rendered by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden flex-col items-center justify-center py-16 text-center bg-navy-900 rounded-3xl border border-amber-500/20 my-8">
+            <div class="w-20 h-20 bg-navy-800 text-amber-400 rounded-full flex items-center justify-center text-3xl mb-4 border border-amber-500/30">
+                <i class="fa-solid fa-gem"></i>
+            </div>
+            <h3 class="text-xl font-bold font-serif text-slate-100 mb-1">No matches found</h3>
+            <p class="text-sm text-slate-400 max-w-md mb-6">We couldn't find any products in our catalog matching your search criteria.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 gold-gradient-bg text-navy-950 rounded-xl text-sm font-bold hover:brightness-110 transition-all shadow-lg shadow-amber-500/20">
+                Reset All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 border-t border-amber-500/20 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center sm:flex sm:justify-between sm:items-center">
+            <div class="flex items-center justify-center sm:justify-start gap-2 mb-4 sm:mb-0">
+                <i class="fa-solid fa-crown text-amber-400 text-sm"></i>
+                <p class="text-xs text-slate-400">&copy; 2026 Apex Bespoke Store. Royal Blue & Gold Theme.</p>
+            </div>
+            <div class="flex justify-center gap-6 text-xs text-slate-400">
+                <a href="#" class="hover:text-amber-400 transition-colors">Privacy Policy</a>
+                <span class="text-amber-500/40">•</span>
+                <a href="#" class="hover:text-amber-400 transition-colors">Terms of Service</a>
+                <span class="text-amber-500/40">•</span>
+                <a href="#" class="hover:text-amber-400 transition-colors">Concierge Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Quick View Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-navy-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-amber-500/30 transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col text-slate-100">
+            <!-- Modal Header -->
+            <div class="p-4 sm:p-6 border-b border-amber-500/20 flex items-center justify-between bg-navy-950/50">
+                <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/30">Category</span>
+                <button id="close-modal-btn" onclick="closeModal()" class="w-8 h-8 rounded-full bg-navy-800 text-slate-400 hover:text-amber-400 border border-amber-500/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-white rounded-2xl p-6 flex items-center justify-center h-64 border border-amber-500/20 shadow-inner">
+                        <img id="modal-image" src="" alt="" class="max-h-full max-w-full object-contain filter drop-shadow-md">
+                    </div>
+                    <div class="space-y-4">
+                        <h2 id="modal-title" class="text-xl font-bold font-serif text-slate-100 leading-snug">Product Title</h2>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <span id="modal-rating-rate" class="ml-1.5 font-bold text-slate-100">0.0</span>
+                            </div>
+                            <span class="text-slate-600">•</span>
+                            <span id="modal-rating-count" class="text-xs text-slate-400 font-medium">0 reviews</span>
+                        </div>
+
+                        <div class="text-3xl font-extrabold gold-gradient-text" id="modal-price">$0.00</div>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-4 border-t border-amber-500/20">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-amber-400">Description</h3>
+                    <p id="modal-description" class="text-slate-300 text-sm leading-relaxed">Full description content will appear here.</p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 sm:p-6 border-t border-amber-500/20 bg-navy-950/50 flex gap-3">
+                <button id="modal-add-cart-btn" class="flex-1 py-3.5 gold-gradient-bg text-navy-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer Overlay -->
+    <div id="cart-drawer-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 max-w-md w-full bg-navy-900 shadow-2xl border-l border-amber-500/30 transform translate-x-full transition-transform duration-300 flex flex-col text-slate-100">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-amber-500/20 flex items-center justify-between bg-navy-950">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-crown text-amber-400 text-lg"></i>
+                <h2 class="text-lg font-serif font-bold text-slate-100">Your Shopping Bag</h2>
+            </div>
+            <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-navy-800 text-slate-400 hover:text-amber-400 border border-amber-500/20 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Cart Items Container -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Dynamic Cart Items -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 border-t border-amber-500/20 bg-navy-950 space-y-4">
+            <div class="space-y-2">
+                <div class="flex justify-between text-slate-300 text-sm">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-extrabold gold-gradient-text text-base">$0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-400 text-xs">
+                    <span>Complimentary Express Shipping</span>
+                    <span class="text-amber-400 font-medium">Included</span>
+                </div>
+            </div>
+
+            <button onclick="checkout()" class="w-full py-3.5 gold-gradient-bg text-navy-950 rounded-xl font-extrabold shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                <span>Proceed to Checkout</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // All 20 Products Dataset
+        const productsData = [
+            {
+                "id": 1,
+                "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
+                "price": 109.95,
+                "description": "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
+                "category": "men's clothing",
+                "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
+                "rating": { "rate": 3.9, "count": 120 }
+            },
+            {
+                "id": 2,
+                "title": "Mens Casual Premium Slim Fit T-Shirts ",
+                "price": 22.3,
+                "description": "Slim-fitting style, contrast raglan long sleeve, three-button henley placket, light weight & soft fabric for breathable and comfortable wearing. And Solid stitched shirts with round neck made for durability and a great fit for casual fashion wear and diehard baseball fans. The Henley style round neckline includes a three-button placket.",
+                "category": "men's clothing",
+                "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png",
+                "rating": { "rate": 4.1, "count": 259 }
+            },
+            {
+                "id": 3,
+                "title": "Mens Cotton Jacket",
+                "price": 55.99,
+                "description": "great outerwear jackets for Spring/Autumn/Winter, suitable for many occasions, such as working, hiking, camping, mountain/rock climbing, cycling, traveling or other outdoors. Good gift choice for you or your family member. A warm hearted love to Father, husband or son in this thanksgiving or Christmas Day.",
+                "category": "men's clothing",
+                "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_t.png",
+                "rating": { "rate": 4.7, "count": 500 }
+            },
+            {
+                "id": 4,
+                "title": "Mens Casual Slim Fit",
+                "price": 15.99,
+                "description": "The color could be slightly different between on the screen and in practice. / Please note that body builds vary by person, therefore, detailed size information should be reviewed below on the product description.",
+                "category": "men's clothing",
+                "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
+                "rating": { "rate": 2.1, "count": 430 }
+            },
+            {
+                "id": 5,
+                "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+                "price": 695,
+                "description": "From our Legends Collection, the Naga was inspired by the mythical water dragon that protects the ocean's pearl. Wear facing inward to be bestowed with love and abundance, or outward for protection.",
+                "category": "jewelery",
+                "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png",
+                "rating": { "rate": 4.6, "count": 400 }
+            },
+            {
+                "id": 6,
+                "title": "Solid Gold Petite Micropave ",
+                "price": 168,
+                "description": "Satisfaction Guaranteed. Return or exchange any order within 30 days.Designed and sold by Hafeez Center in the United States. Satisfaction Guaranteed. Return or exchange any order within 30 days.",
+                "category": "jewelery",
+                "image": "https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_t.png",
+                "rating": { "rate": 3.9, "count": 70 }
+            },
+            {
+                "id": 7,
+                "title": "White Gold Plated Princess",
+                "price": 9.99,
+                "description": "Classic Created Wedding Engagement Solitaire Diamond Promise Ring for Her. Gifts to spoil your love more for Engagement, Wedding, Anniversary, Valentine's Day...",
+                "category": "jewelery",
+                "image": "https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png",
+                "rating": { "rate": 3, "count": 400 }
+            },
+            {
+                "id": 8,
+                "title": "Pierced Owl Rose Gold Plated Stainless Steel Double",
+                "price": 10.99,
+                "description": "Rose Gold Plated Double Flared Tunnel Plug Earrings. Made of 316L Stainless Steel",
+                "category": "jewelery",
+                "image": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_t.png",
+                "rating": { "rate": 1.9, "count": 100 }
+            },
+            {
+                "id": 9,
+                "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0 ",
+                "price": 64,
+                "description": "USB 3.0 and USB 2.0 Compatibility Fast data transfers Improve PC Performance High Capacity; Compatibility Formatted NTFS for Windows 10, Windows 8.1, Windows 7; Reformatting may be required for other operating systems; Compatibility may vary depending on user’s hardware configuration and operating system",
+                "category": "electronics",
+                "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png",
+                "rating": { "rate": 3.3, "count": 203 }
+            },
+            {
+                "id": 10,
+                "title": "SanDisk SSD PLUS 1TB Internal SSD - SATA III 6 Gb/s",
+                "price": 109,
+                "description": "Easy upgrade for faster boot up, shutdown, application load and response (As compared to 5400 RPM SATA 2.5” hard drive; Based on published specifications and internal benchmarking tests using PCMark vantage scores) Boosts burst write performance, making it ideal for typical PC workloads The perfect balance of performance and reliability Read/write speeds of up to 535MB/s/450MB/s (Based on internal testing; Performance may vary depending upon drive capacity, host device, OS and application.)",
+                "category": "electronics",
+                "image": "https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_t.png",
+                "rating": { "rate": 2.9, "count": 470 }
+            },
+            {
+                "id": 11,
+                "title": "Silicon Power 256GB SSD 3D NAND A55 SLC Cache Performance Boost SATA III 2.5",
+                "price": 109,
+                "description": "3D NAND flash are applied to deliver high transfer speeds Remarkable transfer speeds that enable faster bootup and improved overall system performance. The advanced SLC Cache Technology allows performance boost and longer lifespan 7mm slim design suitable for Ultrabooks and Ultra-slim notebooks. Supports TRIM command, Garbage Collection technology, RAID, and ECC (Error Checking & Correction) to provide the optimized performance and enhanced reliability.",
+                "category": "electronics",
+                "image": "https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_t.png",
+                "rating": { "rate": 4.8, "count": 319 }
+            },
+            {
+                "id": 12,
+                "title": "WD 4TB Gaming Drive Works with Playstation 4 Portable External Hard Drive",
+                "price": 114,
+                "description": "Expand your PS4 gaming experience, Play anywhere Fast and easy, setup Sleek design with high capacity, 3-year manufacturer's limited warranty",
+                "category": "electronics",
+                "image": "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png",
+                "rating": { "rate": 4.8, "count": 400 }
+            },
+            {
+                "id": 13,
+                "title": "Acer SB220Q bi 21.5 inches Full HD (1920 x 1080) IPS Ultra-Thin",
+                "price": 599,
+                "description": "21. 5 inches Full HD (1920 x 1080) widescreen IPS display And Radeon free Sync technology. No compatibility for VESA Mount Refresh Rate: 75Hz - Using HDMI port Zero-frame design | ultra-thin | 4ms response time | IPS panel Aspect ratio - 16: 9. Color Supported - 16. 7 million colors. Brightness - 250 nit Tilt angle -5 degree to 15 degree. Horizontal viewing angle-178 degree. Vertical viewing angle-178 degree 75 hertz",
+                "category": "electronics",
+                "image": "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_t.png",
+                "rating": { "rate": 2.9, "count": 250 }
+            },
+            {
+                "id": 14,
+                "title": "Samsung 49-Inch CHG90 144Hz Curved Gaming Monitor (LC49HG90DMNXZA) – Super Ultrawide Screen QLED ",
+                "price": 999.99,
+                "description": "49 INCH SUPER ULTRAWIDE 32:9 CURVED GAMING MONITOR with dual 27 inch screen side by side QUANTUM DOT (QLED) TECHNOLOGY, HDR support and factory calibration provides stunningly realistic and accurate color and contrast 144HZ HIGH REFRESH RATE and 1ms ultra fast response time work to eliminate motion blur, ghosting, and reduce input lag",
+                "category": "electronics",
+                "image": "https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_t.png",
+                "rating": { "rate": 2.2, "count": 140 }
+            },
+            {
+                "id": 15,
+                "title": "BIYLACLESEN Women's 3-in-1 Snowboard Jacket Winter Coats",
+                "price": 56.99,
+                "description": "Note:The Jackets is US standard size, Please choose size as your usual wear Material: 100% Polyester; Detachable Liner Fabric: Warm Fleece. Detachable Functional Liner: Skin Friendly, Lightweigt and Warm.Stand Collar Liner jacket, keep you warm in cold weather. Zippered Pockets: 2 Zippered Hand Pockets, 2 Zippered Pockets on Chest (enough to keep cards or keys)and 1 Hidden Pocket Inside.Zippered Hand Pockets and Hidden Pocket keep your things secure. Humanized Design: Adjustable and Detachable Hood and Adjustable cuff to prevent the wind and water,for a comfortable fit. 3 in 1 Detachable Design provide more convenience, you can separate the coat and inner as needed, or wear it together. It is suitable for different season and help you adapt to different climates",
+                "category": "women's clothing",
+                "image": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_t.png",
+                "rating": { "rate": 2.6, "count": 235 }
+            },
+            {
+                "id": 16,
+                "title": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+                "price": 29.95,
+                "description": "100% POLYURETHANE(shell) 100% POLYESTER(lining) 75% POLYESTER 25% COTTON (SWEATER), Faux leather material for style and comfort / 2 pockets of front, 2-For-One Hooded denim style faux leather jacket, Button detail on waist / Detail stitching at sides, HAND WASH ONLY / DO NOT BLEACH / LINE DRY / DO NOT IRON",
+                "category": "women's clothing",
+                "image": "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_t.png",
+                "rating": { "rate": 2.9, "count": 340 }
+            },
+            {
+                "id": 17,
+                "title": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+                "price": 39.99,
+                "description": "Lightweight perfet for trip or casual wear---Long sleeve with hooded, adjustable drawstring waist design. Button and zipper front closure raincoat, fully stripes Lined and The Raincoat has 2 side pockets are a good size to hold all kinds of things, it covers the hips, and the hood is generous but doesn't overdo it.Attached Cotton Lined Hood with Adjustable Drawstrings give it a real styled look.",
+                "category": "women's clothing",
+                "image": "https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2t.png",
+                "rating": { "rate": 3.8, "count": 679 }
+            },
+            {
+                "id": 18,
+                "title": "MBJ Women's Solid Short Sleeve Boat Neck V ",
+                "price": 9.85,
+                "description": "95% RAYON 5% SPANDEX, Made in USA or Imported, Do Not Bleach, Lightweight fabric with great stretch for comfort, Ribbed on sleeves and neckline / Double stitching on bottom hem",
+                "category": "women's clothing",
+                "image": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_t.png",
+                "rating": { "rate": 4.7, "count": 130 }
+            },
+            {
+                "id": 19,
+                "title": "Opna Women's Short Sleeve Moisture",
+                "price": 7.95,
+                "description": "100% Polyester, Machine wash, 100% cationic polyester interlock, Machine Wash & Pre Shrunk for a Great Fit, Lightweight, roomy and highly breathable with moisture wicking fabric which helps to keep moisture away, Soft Lightweight Fabric with comfortable V-neck collar and a slimmer fit, delivers a sleek, more feminine silhouette and Added Comfort",
+                "category": "women's clothing",
+                "image": "https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_t.png",
+                "rating": { "rate": 4.5, "count": 146 }
+            },
+            {
+                "id": 20,
+                "title": "DANVOUY Womens T Shirt Casual Cotton Short",
+                "price": 12.99,
+                "description": "95%Cotton,5%Spandex, Features: Casual, Short Sleeve, Letter Print,V-Neck,Fashion Tees, The fabric is soft and has some stretch., Occasion: Casual/Office/Beach/School/Home/Street. Season: Spring,Summer,Autumn,Winter.",
+                "category": "women's clothing",
+                "image": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_t.png",
+                "rating": { "rate": 3.6, "count": 145 }
+            }
+        ];
+
+        // State Management
+        let cart = [];
+        let activeCategory = 'all';
+        let currentSort = 'featured';
+        let searchQuery = '';
+        let activeModalProduct = null;
+
+        // Fallback image utility
+        function getFallbackImage(title) {
+            return `https://placehold.co/400x400/0b132b/d4af37?text=${encodeURIComponent(title.slice(0, 15))}`;
+        }
+
+        // Filter and Sort Logic
+        function getFilteredProducts() {
+            let result = [...productsData];
+
+            if (activeCategory !== 'all') {
+                result = result.filter(p => p.category === activeCategory);
+            }
+
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase().trim();
+                result = result.filter(p => 
+                    p.title.toLowerCase().includes(q) || 
+                    p.description.toLowerCase().includes(q) ||
+                    p.category.toLowerCase().includes(q)
+                );
+            }
+
+            switch (currentSort) {
+                case 'price-low':
+                    result.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    result.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating-high':
+                    result.sort((a, b) => b.rating.rate - a.rating.rate);
+                    break;
+                case 'reviews-high':
+                    result.sort((a, b) => b.rating.count - a.rating.count);
+                    break;
+                default:
+                    // 'featured' keeps original ID order
+                    result.sort((a, b) => a.id - b.id);
+            }
+
+            return result;
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const visibleCountText = document.getElementById('visible-count-text');
+            const resetBtn = document.getElementById('reset-filters-btn');
+            
+            const filteredProducts = getFilteredProducts();
+
+            visibleCountText.textContent = filteredProducts.length;
+
+            if (searchQuery || activeCategory !== 'all' || currentSort !== 'featured') {
+                resetBtn.classList.remove('hidden');
+                resetBtn.classList.add('flex');
+            } else {
+                resetBtn.classList.add('hidden');
+                resetBtn.classList.remove('flex');
+            }
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            grid.innerHTML = filteredProducts.map(product => {
+                return `
+                    <div class="group bg-navy-900 rounded-2xl border border-amber-500/20 hover:border-amber-400/60 shadow-xl gold-border-glow flex flex-col h-full overflow-hidden transition-all duration-300">
+                        
+                        <!-- Fixed Aspect Ratio Image Container -->
+                        <div class="relative p-6 bg-white flex items-center justify-center h-60 w-full overflow-hidden shrink-0 border-b border-amber-500/10">
+                            <!-- Category Badge -->
+                            <span class="absolute top-3 left-3 bg-navy-950/90 text-amber-300 border border-amber-500/40 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg z-10 shadow-md">
+                                ${escapeHtml(product.category)}
+                            </span>
+
+                            <!-- Rating Badge -->
+                            <div class="absolute top-3 right-3 bg-navy-950/90 border border-amber-500/40 text-slate-100 text-xs font-bold px-2.5 py-1 rounded-lg z-10 flex items-center gap-1.5 shadow-md">
+                                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                                <span>${product.rating.rate}</span>
+                                <span class="text-slate-400 font-normal text-[10px]">(${product.rating.count})</span>
+                            </div>
+
+                            <!-- Product Image -->
+                            <img 
+                                src="${product.image}" 
+                                alt="${escapeHtml(product.title)}" 
+                                onerror="this.onerror=null; this.src='${getFallbackImage(product.title)}'"
+                                class="max-h-full max-w-full object-contain transform group-hover:scale-105 transition-transform duration-300 filter drop-shadow-md"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <!-- Card Body (Flex Grow to stretch equally across grid rows) -->
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4 bg-gradient-to-b from-navy-900 to-navy-950">
+                            
+                            <!-- Title & Description Container -->
+                            <div class="space-y-2.5 flex-grow">
+                                <h3 class="font-semibold text-slate-100 text-sm sm:text-base leading-snug line-clamp-2 h-11 hover:text-amber-300 transition-colors" title="${escapeHtml(product.title)}">
+                                    ${escapeHtml(product.title)}
+                                </h3>
+                                <p class="text-slate-400 text-xs leading-relaxed line-clamp-2">
+                                    ${escapeHtml(product.description)}
+                                </p>
+                            </div>
+
+                            <!-- Price Tag -->
+                            <div class="pt-2 flex items-baseline justify-between border-t border-amber-500/15">
+                                <span class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Price</span>
+                                <span class="text-xl font-black gold-gradient-text">$${product.price.toFixed(2)}</span>
+                            </div>
+
+                            <!-- Action Buttons Row (Quick View & Add to Cart) -->
+                            <div class="grid grid-cols-2 gap-2 pt-1">
+                                <button 
+                                    onclick="openModal(${product.id})" 
+                                    class="py-2.5 px-3 bg-navy-800 hover:bg-navy-800/80 text-amber-300 border border-amber-500/30 hover:border-amber-400/60 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-95"
+                                >
+                                    <i class="fa-regular fa-eye text-xs"></i>
+                                    <span>Quick View</span>
+                                </button>
+                                <button 
+                                    onclick="addToCartById(${product.id})" 
+                                    class="py-2.5 px-3 gold-gradient-bg text-navy-950 hover:brightness-110 rounded-xl text-xs font-black shadow-md shadow-amber-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5"
+                                >
+                                    <i class="fa-solid fa-cart-plus text-xs"></i>
+                                    <span>Add Cart</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Modal Operations
+        function openModal(id) {
+            const product = productsData.find(p => p.id === id);
+            if (!product) return;
+
+            activeModalProduct = product;
+            
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-title').textContent = product.title;
+            document.getElementById('modal-rating-rate').textContent = product.rating.rate;
+            document.getElementById('modal-rating-count').textContent = `${product.rating.count} ratings`;
+            document.getElementById('modal-price').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('modal-description').textContent = product.description;
+            
+            const modalImg = document.getElementById('modal-image');
+            modalImg.src = product.image;
+            modalImg.onerror = () => { modalImg.src = getFallbackImage(product.title); };
+
+            const modalAddBtn = document.getElementById('modal-add-cart-btn');
+            modalAddBtn.onclick = () => {
+                addToCart(product);
+                closeModal();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.firstElementChild.classList.remove('scale-95');
+            modal.firstElementChild.classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.firstElementChild.classList.remove('scale-100');
+            modal.firstElementChild.classList.add('scale-95');
+            document.body.style.overflow = '';
+            activeModalProduct = null;
+        }
+
+        // Cart Drawer Operations
+        function addToCartById(id) {
+            const product = productsData.find(p => p.id === id);
+            if (product) addToCart(product);
+        }
+
+        function addToCart(product) {
+            const existingItem = cart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartUI();
+            showToast(`Added "${product.title.slice(0, 20)}..." to cart`, 'success');
+        }
+
+        function updateQuantity(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+            showToast('Item removed from cart', 'info');
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            badge.textContent = totalCount;
+            if (totalCount > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-16">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-3 text-navy-800"></i>
+                        <p class="font-medium text-slate-300">Your shopping bag is empty</p>
+                        <p class="text-xs text-slate-500 mt-1">Explore our catalog and add luxury items to your cart.</p>
+                    </div>
+                `;
+                subtotalEl.textContent = '$0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                return `
+                    <div class="flex items-center gap-4 bg-navy-800/80 p-3 rounded-2xl border border-amber-500/20">
+                        <img 
+                            src="${item.image}" 
+                            alt="${escapeHtml(item.title)}" 
+                            onerror="this.onerror=null; this.src='${getFallbackImage(item.title)}'"
+                            class="w-14 h-14 object-contain bg-white rounded-xl p-1.5 border border-amber-500/20 shrink-0"
+                        >
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(item.title)}</h4>
+                            <div class="text-xs font-bold text-amber-400 mt-0.5">$${item.price.toFixed(2)}</div>
+                            
+                            <div class="flex items-center gap-2 mt-2">
+                                <div class="flex items-center border border-amber-500/30 bg-navy-950 rounded-lg">
+                                    <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-amber-400 text-xs font-bold">
+                                        <i class="fa-solid fa-minus text-[10px]"></i>
+                                    </button>
+                                    <span class="w-6 text-center text-xs font-bold text-slate-100">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-amber-400 text-xs font-bold">
+                                        <i class="fa-solid fa-plus text-[10px]"></i>
+                                    </button>
+                                </div>
+                                <button onclick="removeFromCart(${item.id})" class="text-xs text-rose-400 hover:text-rose-300 ml-auto p-1">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+        }
+
+        function openCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            
+            backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            drawer.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            
+            backdrop.classList.add('opacity-0', 'pointer-events-none');
+            drawer.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty', 'error');
+                return;
+            }
+            showToast('Order placed successfully! Thank you.', 'success');
+            cart = [];
+            updateCartUI();
+            closeCart();
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            currentSort = 'featured';
+            searchQuery = '';
+            
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-input-mobile').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === 'all') {
+                    btn.className = 'category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap gold-gradient-bg text-navy-950 shadow-md shadow-amber-500/20';
+                } else {
+                    btn.className = 'category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-navy-800 transition-all whitespace-nowrap';
+                }
+            });
+
+            renderProducts();
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-navy-900 text-slate-100 border-amber-500/40' : 'bg-rose-950 text-slate-100 border-rose-500/40';
+            const icon = type === 'success' ? 'fa-circle-check text-amber-400' : 'fa-circle-exclamation text-rose-400';
+
+            toast.className = `${bgColor} px-4 py-3 rounded-2xl shadow-2xl border flex items-center gap-3 text-xs font-medium transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-base"></i>
+                <span>${escapeHtml(message)}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Utility: Escape HTML string to prevent XSS
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Event Listeners Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+
+            // Search Inputs
+            const searchInput = document.getElementById('search-input');
+            const searchMobile = document.getElementById('search-input-mobile');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+
+            function handleSearchInput(e) {
+                searchQuery = e.target.value;
+                if (searchInput) searchInput.value = searchQuery;
+                if (searchMobile) searchMobile.value = searchQuery;
+
+                if (searchQuery.trim() !== '') {
+                    clearSearchBtn.classList.remove('hidden');
+                } else {
+                    clearSearchBtn.classList.add('hidden');
+                }
+                renderProducts();
+            }
+
+            if (searchInput) searchInput.addEventListener('input', handleSearchInput);
+            if (searchMobile) searchMobile.addEventListener('input', handleSearchInput);
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                if (searchInput) searchInput.value = '';
+                if (searchMobile) searchMobile.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderProducts();
+            });
+
+            // Category Filter Buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.category;
+                    
+                    document.querySelectorAll('.category-btn').forEach(b => {
+                        b.className = 'category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-navy-800 transition-all whitespace-nowrap';
+                    });
+                    btn.className = 'category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap gold-gradient-bg text-navy-950 shadow-md shadow-amber-500/20';
+
+                    renderProducts();
+                });
+            });
+
+            // Sort Selector
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+
+            // Reset Button
+            document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+
+            // Open Cart Button
+            document.getElementById('open-cart-btn').addEventListener('click', openCart);
+
+            // Modal Backdrop Click
+            document.getElementById('product-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'product-modal') closeModal();
+            });
+
+            // Keyboard Escape Key Listener
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    closeCart();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
